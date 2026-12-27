@@ -1,6 +1,6 @@
 """Leakage-safe data loading, quality control, splitting and imputation.
 
-Design rules enforced here (the things reviewers actually check):
+Design rules:
 
 * Sentinel codes (WDSP 999.9, PRCP 99.99) are masked to NaN, never used as
   extremes.
@@ -194,7 +194,7 @@ class Imputer:
         in ``C.STATIONS``.  For a pooled spatial-transfer arm, pass the
         in-fold ``fit_stations`` and ``pooled=True``: a single (variable,
         day-of-year) median is then computed over the in-fold stations and
-        applied to every station in ``transform``, so held-region long
+        applied to the other stations in ``transform``, so held-region long
         histories never enter the fill statistics.
         """
         fitted = tuple(C.STATIONS if fit_stations is None else fit_stations)

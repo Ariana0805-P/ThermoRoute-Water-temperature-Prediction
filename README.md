@@ -1,88 +1,105 @@
-# ThermoRoute Core Code Release with Metadata and Result Summaries
+# ThermoRoute: selected core code for the second revision
 
-This repository is a public core code release with selected metadata and
-result-summary tables for the manuscript:
+This directory publishes a small, working excerpt of the software accompanying
+*Benchmark design and reported skill in short-lead river water-temperature
+prediction: the role of seasonal damping*.
 
-> Benchmark design governs reported skill in daily river water-temperature
-> prediction
+The selected original Python files are copied unchanged from the submission
+source snapshot `ems-r2-v11`, commit
+`d8695b3c81a176a037583f0cfc167f9fa025d765`. `PROVENANCE.json` records their
+source paths and SHA-256 checksums. A GitHub commit containing this excerpt
+has its own identifier; the full-archive commit is its provenance.
 
-It contains the core Python code, data-source and provenance metadata, and
-selected result tables needed to inspect the main benchmark summaries. It is
-intentionally not a complete research working directory, not a full data
-repository, and not a full processed-data archive.
+## Included code
 
-## Contents
+| Path | Purpose |
+| --- | --- |
+| `src/thermoroute/thermoroute.py` | ThermoRoute model: learned relaxation proposal, variable–lag router, causal TCN, mixture of experts, point and quantile heads |
+| `src/thermoroute/config.py` | Configuration types and constants required by the core modules |
+| Other files in `src/thermoroute/` | Required local imports for feature construction, windowed tensors and provenance helpers |
+| `examples/model_forward.py` | Synthetic forward pass with explicit station count, input dimensions, leads and correction limit |
+| `examples/benchmark/cases.py` | Build a case registry and reference forecasts from user-supplied daily observations |
+| `examples/benchmark/benchmark.py` | Common-case scoring, coverage accounting and optional regional resampling |
+| `examples/benchmark/toy.csv`, `expected/`, `test_*.py` | Four-row example, expected outputs and the original benchmark tests |
 
-- `src/thermoroute/`: core Python package for model definitions, scoring,
-  statistical summaries, registry handling, and reproducibility checks.
-- `scripts/`: conventional scoring, verification, and summary scripts.
-- `tests/`: portable tests for metrics, registries, reproducibility helpers,
-  and conventional scoring/statistics.
-- `outputs/conventional/`: held-out 2021-2023 CSV/JSON/TEX result
-  summaries used to inspect the main benchmark tables.
-- `data_usgs/`: small station registries, HUC metadata, rejection records, panel
-  descriptions, and source-acquisition/provenance metadata.
-- `protocols/`: selected benchmark-design and analysis protocols.
-- `metadata/`: release-scope notes and file checksums.
-- `RIGHTS_AND_LICENSES.md`: rights statement distinguishing software from
-  metadata/result-summary files and third-party source products.
+The public excerpt contains no study panels, full case-level forecasts, trained
+weights, result tables, Git bundle or full experiment orchestration. It is not
+a complete reproduction package for the manuscript. The complete software and
+data archive supplied with the submission is a separate distribution.
 
-## Not Included
+## Run the model interface example
 
-This public repository deliberately excludes:
+Use Python 3.11 or newer in a virtual environment. From this directory:
 
-- Frozen model weights and model bundles.
-- Full training outputs and intermediate caches.
-- Large processed panel Parquet files.
-- `outputs/final/` derived Parquet products and key registries.
-- Large prediction caches.
-- Raw third-party HTTP response bytes and `raw_snapshots/`.
-- Manuscript drafts, LaTeX build products, local `.git` history, local logs,
-  operating-system metadata, and absolute-path caches.
-
-The released files support inspection of the reported conventional benchmark
-summaries and the software implementation. A fuller archival data record can be
-prepared separately if the publication process requires complete processed
-panels, final derived products, or exact frozen-inference replay artifacts.
-
-## Environment
-
-The original project used Python 3.12. To install the package in an isolated
-environment:
-
-```bash
-python --version
-python -m pip install -r requirements-lock.txt
-python -m pip install --no-build-isolation --no-deps -e .
+```sh
+python -m venv .venv
+# macOS/Linux:
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python examples/model_forward.py
 ```
 
-The dependency file pins direct dependencies. Transitive dependencies are
-resolved by `pip` for the active Python 3.12 environment.
+The example uses generated inputs and random, untrained weights. It verifies
+the input/output interface, finite forecasts, quantile ordering, allocation
+weights and the configured ±1 °C correction limit. Its predictions are not
+scientific results. The quantile range itself is not constrained to that
+correction interval.
 
-## Basic Checks
+Validated locally with Python 3.12, PyTorch 2.11.0, NumPy 1.26.4 and pandas
+2.1.4. The synthetic model forward pass and all eight benchmark tests passed.
 
-After cloning the repository, these checks are intended to work without private
-model weights:
+ThermoRoute combines a fixed damped-persistence anchor with a learned
+correction. The learned thermal-relaxation proposal is distinct from the
+frozen anchor. The correction limit is an algebraic model constraint; it is
+not a bound on forecast error. In the original default configuration there
+are three experts and leads of one, three and seven days.
 
-```bash
-python scripts/verify_holdout_metrics.py
-python -m pytest -q tests/test_metrics.py tests/test_registry.py tests/test_conventional_score.py tests/test_conventional_stats.py tests/test_repro.py
+The copied `config.py` also retains historical development settings. Those
+values do not by themselves specify the complete second-revision experiment.
+The example therefore explicitly supplies the dimensions and correction
+scale it uses.
+
+## Run the benchmark example
+
+The scoring tools require only the Python standard library and can be used
+without installing the model dependencies:
+
+```sh
+cd examples/benchmark
+python benchmark.py
+python -m unittest discover -p 'test_*.py' -v
 ```
 
-## Data Sources and Redistribution Scope
+The default command writes `comparison/summary.csv`, `coverage.csv` and
+`stations.csv`. The checked-in `expected/` files provide the expected toy
+results. To score external forecast columns on common cases, for example:
 
-The study used public hydrologic and meteorological data sources including USGS
-NWIS, Daymet, and gridMET. This repository provides source-acquisition
-metadata, station identifiers, small registries, and benchmark result summaries.
-Original source products remain governed by their own provider terms.
+```sh
+python benchmark.py --models candidate alternative --out comparison
+python benchmark.py --second new_reference --out comparison
+```
 
-Where source bytes are not redistributed, reacquisition metadata are included:
+For real observations and forecasts supplied by the user:
 
-- station identifiers and coordinates in `data_usgs/station_registry_v1.csv`
-- HUC metadata provenance in `data_usgs/huc_metadata_usgs_v1.provenance.json`
-- panel description in `data_usgs/frozen_panel_v1.json`
-- predictor bridge and request map files in `data_usgs/development_predictor_bridge_v1*`
+```sh
+python cases.py observations.csv --train 2006-01-01 2015-12-31 --evaluate 2021-01-01 2023-12-31 \
+    --inputs air_temperature log_discharge --forecast model_A=model_A.csv --out cases.csv
+python benchmark.py cases.csv --models model_A --first persistence --second damped \
+    --regions region --draws 10000 --out my-results
+```
 
-## Selected core code for the second revision
+`observations.csv` requires `site_id,date,temperature`; optional columns include
+`region` and the input columns named by `--inputs`. A forecast file requires
+`site_id,horizon,issue_date,target_date,prediction`. Keep station IDs as text,
+dates in ISO format and temperatures in °C. Replace numeric missing-value
+sentinels with blank fields before use. The tools treat such numbers as real
+values. Run `python cases.py --help` and `python benchmark.py --help` for all
+options.
 
-The [second-revision core excerpt](revision_r2_core/README.md) contains the ThermoRoute model, its required local imports, a synthetic forward example and the standard-library case-registry/scoring tools. It is a partial code release; the complete study data, trained weights and full experiment pipeline are supplied separately with the submission.
+## License
+
+The selected original source files and scoring tools are provided under the
+MIT license included here. Third-party libraries retain their own licenses.
+The air2stream translation from the full submission archive is outside the
+scope of this excerpt.
