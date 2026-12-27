@@ -1,0 +1,98 @@
+{
+  "distribution": "ThermoRoute second-revision core excerpt",
+  "full_archive_tag": "ems-r2-v11",
+  "full_archive_commit": "d8695b3c81a176a037583f0cfc167f9fa025d765",
+  "scope": "Selected model modules and standard-library benchmark tools. Full manuscript reproduction requires the separate submission archive.",
+  "copied_files": [
+    {
+      "file": "src/thermoroute/__init__.py",
+      "source_file": "src/thermoroute/__init__.py",
+      "sha256": "5ba8e68b2fd45b0cf614edaae35a33e46b478961949c0d47567bee2070b4f62b"
+    },
+    {
+      "file": "src/thermoroute/thermoroute.py",
+      "source_file": "src/thermoroute/thermoroute.py",
+      "sha256": "14d02266272fb4d184b4ebc558b1b07627b76e1e8095b060fa5fce123bb5eba5"
+    },
+    {
+      "file": "src/thermoroute/config.py",
+      "source_file": "src/thermoroute/config.py",
+      "sha256": "7661e82df4a6017dcc351f9f4f07e3b94afd5d2426689f775b83e12b78c41c1f"
+    },
+    {
+      "file": "src/thermoroute/datasets.py",
+      "source_file": "src/thermoroute/datasets.py",
+      "sha256": "e4cc6ec55b81f3c2961c5fa1d65cd97b989f5c96d94ee2b77f107a1647f38c78"
+    },
+    {
+      "file": "src/thermoroute/data.py",
+      "source_file": "src/thermoroute/data.py",
+      "sha256": "655d4e50ab12be06e5145fae0f002e7232b92d429529c20dd22c9f80282c265e"
+    },
+    {
+      "file": "src/thermoroute/features.py",
+      "source_file": "src/thermoroute/features.py",
+      "sha256": "0605254b9ac86bd92c7ffb0f31e7db526dde90777d5ddbcf1b1d7bebfcd4e58b"
+    },
+    {
+      "file": "src/thermoroute/evidence.py",
+      "source_file": "src/thermoroute/evidence.py",
+      "sha256": "88e2d6361425b149d3de43c7ff21aa1b0ffd72e35cefae24c8219a9b2a8c99be"
+    },
+    {
+      "file": "src/thermoroute/provenance.py",
+      "source_file": "src/thermoroute/provenance.py",
+      "sha256": "7e11e282937e244e6b9b512486c6f24262769981bc48e91e1d69bbf3225956ee"
+    },
+    {
+      "file": "src/thermoroute/weighting.py",
+      "source_file": "src/thermoroute/weighting.py",
+      "sha256": "b01c18de979f10221244bce64a2c25de6bbdc56b69cc6333ba6d0b6296fddc11"
+    },
+    {
+      "file": "examples/benchmark/__init__.py",
+      "source_file": "scripts/ems_r2/example/__init__.py",
+      "sha256": "e0743e1b7696bb6330d62aab9e059b82894dee79e645de2ab627ec8ce2d41f62"
+    },
+    {
+      "file": "examples/benchmark/benchmark.py",
+      "source_file": "scripts/ems_r2/example/benchmark.py",
+      "sha256": "6ce0ec922e4fdc80fa5c756851712fb9b35e1f4ad5788e756793d4a6b04c04dc"
+    },
+    {
+      "file": "examples/benchmark/cases.py",
+      "source_file": "scripts/ems_r2/example/cases.py",
+      "sha256": "f518ee685f33cf91b6d316eee2286bb825a204feab2017a58f6638c852c2dbc4"
+    },
+    {
+      "file": "examples/benchmark/expected/coverage.csv",
+      "source_file": "scripts/ems_r2/example/expected/coverage.csv",
+      "sha256": "3de410cc367e636a36c8dd2cb7571e6ba27acb01efe73669a7e37bfe0935b20b"
+    },
+    {
+      "file": "examples/benchmark/expected/stations.csv",
+      "source_file": "scripts/ems_r2/example/expected/stations.csv",
+      "sha256": "08de0647d6f95dc06776ea99e4dfb210257a2c066ee84d6699010a041f37525e"
+    },
+    {
+      "file": "examples/benchmark/expected/summary.csv",
+      "source_file": "scripts/ems_r2/example/expected/summary.csv",
+      "sha256": "6dba5d79b1e3a9c1b3b624a4a876d433e37c42006abce80d64e1cc68ece5b598"
+    },
+    {
+      "file": "examples/benchmark/test_benchmark.py",
+      "source_file": "scripts/ems_r2/example/test_benchmark.py",
+      "sha256": "03dc26192e4f9e96e19dac58b61301bb62309a4b2c66eabce1a77366a738a021"
+    },
+    {
+      "file": "examples/benchmark/test_cases.py",
+      "source_file": "scripts/ems_r2/example/test_cases.py",
+      "sha256": "baa6960fb86104ac287d421d807b23029fb0928ed121efbe7af7ddd3fdd8de21"
+    },
+    {
+      "file": "examples/benchmark/toy.csv",
+      "source_file": "scripts/ems_r2/example/toy.csv",
+      "sha256": "a6feff1eed92f90c8e417ab1673b5a439d24905cf85db1a282471ed4a4a99c69"
+    }
+  ]
+}

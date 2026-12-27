@@ -1,0 +1,2 @@
+horizon,model,registry_stations,registry_cases,cases,stations,positive,median_rmse,median_skill_first,median_skill_second,median_total,median_increment,mean_increment,median_share,ratio,increment_low,increment_high,share_low,share_high
+7,candidate,2,4,4,2,1,1.375,-0.0625,-0.3541666666666659,0.125,-0.22499999999999964,-0.22499999999999964,0.6666666666666666,2.799999999999997,,,,

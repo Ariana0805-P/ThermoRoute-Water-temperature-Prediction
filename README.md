@@ -82,3 +82,7 @@ Where source bytes are not redistributed, reacquisition metadata are included:
 - HUC metadata provenance in `data_usgs/huc_metadata_usgs_v1.provenance.json`
 - panel description in `data_usgs/frozen_panel_v1.json`
 - predictor bridge and request map files in `data_usgs/development_predictor_bridge_v1*`
+
+## Selected core code for the second revision
+
+The [second-revision core excerpt](revision_r2_core/README.md) contains the ThermoRoute model, its required local imports, a synthetic forward example and the standard-library case-registry/scoring tools. It is a partial code release; the complete study data, trained weights and full experiment pipeline are supplied separately with the submission.

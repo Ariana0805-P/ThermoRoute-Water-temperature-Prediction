@@ -1,0 +1,7 @@
+site_id,horizon,model,registry,available,missing,intersection,reported
+001,7,persistence,2,2,0,2,1
+001,7,damped,2,2,0,2,1
+001,7,candidate,2,2,0,2,1
+002,7,persistence,2,2,0,2,1
+002,7,damped,2,2,0,2,1
+002,7,candidate,2,2,0,2,1
