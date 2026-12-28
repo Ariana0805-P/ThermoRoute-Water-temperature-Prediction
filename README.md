@@ -85,4 +85,4 @@ Where source bytes are not redistributed, reacquisition metadata are included:
 
 ## Selected core code for the second revision
 
-The [second-revision core excerpt](revision_r2_core/README.md) contains the ThermoRoute model, its required local imports, a synthetic forward example and the standard-library case-registry/scoring tools. It is a partial code release; the complete study data, trained weights and full experiment pipeline are supplied separately with the submission.
+The [second-revision core excerpt](revision_r2_core/README.md) contains the ThermoRoute model, its required local imports, a synthetic forward example and the standard-library case-registry/scoring tools. It is a partial code release containing selected source files and synthetic examples; processed study data, trained weights and the full experiment pipeline are outside its scope.

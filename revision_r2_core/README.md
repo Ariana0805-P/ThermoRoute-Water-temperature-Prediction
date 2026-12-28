@@ -24,19 +24,29 @@ has its own identifier; the full-archive commit is its provenance.
 
 The public excerpt contains no study panels, full case-level forecasts, trained
 weights, result tables, Git bundle or full experiment orchestration. It is not
-a complete reproduction package for the manuscript. The complete software and
-data archive supplied with the submission is a separate distribution.
+a complete reproduction package for the manuscript. The public release is
+limited to the selected code and synthetic examples described here.
 
 ## Run the model interface example
 
-Use Python 3.11 or newer in a virtual environment. From this directory:
+Use Python 3.11 or newer in a virtual environment. The model example uses the
+following third-party packages; the benchmark tools use only the Python standard
+library.
+
+| Package | Minimum version | Version used for local validation |
+| --- | --- | --- |
+| NumPy | 1.26 | 1.26.4 |
+| pandas | 2.1 | 2.1.4 |
+| PyTorch | 2.1 | 2.11.0 |
+
+Install the dependencies directly, then run the model example from this directory:
 
 ```sh
 python -m venv .venv
 # macOS/Linux:
 source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install "numpy>=1.26" "pandas>=2.1" "torch>=2.1"
 python examples/model_forward.py
 ```
 
