@@ -39,14 +39,15 @@ library.
 | pandas | 2.1 | 2.1.4 |
 | PyTorch | 2.1 | 2.11.0 |
 
-Install the dependencies directly, then run the model example from this directory:
+Install the dependencies from `requirements.txt`, then run the model example
+from this directory:
 
 ```sh
 python -m venv .venv
 # macOS/Linux:
 source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install "numpy>=1.26" "pandas>=2.1" "torch>=2.1"
+python -m pip install -r requirements.txt
 python examples/model_forward.py
 ```
 
